@@ -1,7 +1,7 @@
+#version 300 es
 // viceCityPbrWorld.glsl — VICE-HORIZON: OPEN WORLD WebGL2 PBR Fragment Shader
 // 60 FPS Golden-Magenta Sunset / Neon Midnight Sky, Schlick Fresnel Wet-Asphalt Reflections,
 // Gerstner Ocean Waves, Volumetric Headlights, Underglow Neon & Art-Deco Building Glow
-#version 300 es
 precision highp float;
 
 in vec3 vWorldPos;

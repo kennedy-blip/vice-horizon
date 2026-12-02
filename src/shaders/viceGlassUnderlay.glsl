@@ -1,5 +1,5 @@
-// viceGlassUnderlay.glsl — Ambient Vice Neon Specular Glass Underlay Shader
 #version 300 es
+// viceGlassUnderlay.glsl — Ambient Vice Neon Specular Glass Underlay Shader
 precision mediump float;
 
 in vec2 vUv;
