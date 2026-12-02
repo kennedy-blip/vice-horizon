@@ -1,0 +1,23 @@
+{
+  "appId": "com.vicehorizon.app",
+  "appName": "VICE-HORIZON: OPEN WORLD",
+  "webDir": "build",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#090614"
+  },
+  "plugins": {
+    "ViceGyroController": {
+      "samplingRateHz": 200
+    },
+    "ViceTactileHaptic": {
+      "enableRumble": true
+    }
+  }
+}
