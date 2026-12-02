@@ -1,0 +1,23 @@
+{
+  "name": "vice-horizon-open-world",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VICE-HORIZON: OPEN WORLD — 60 FPS WebGL2 3D Neon-Sunset Coastal Metropolis Open-World Action Sandbox (Champion Stack A: 0.0% TypeScript)",
+  "scripts": {
+    "dev": "vite dev --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^3.0.5",
+    "@sveltejs/kit": "^2.5.28",
+    "@sveltejs/vite-plugin-svelte": "^3.1.2",
+    "svelte": "^4.2.19",
+    "vite": "^5.4.8"
+  }
+}

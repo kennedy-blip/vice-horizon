@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
+  "functions": {
+    "api/vice_world_api.py": {
+      "runtime": "@vercel/python@4.3.0"
+    }
+  },
+  "routes": [
+    {
+      "src": "/api/vice_world_api(.*)",
+      "dest": "/api/vice_world_api.py"
+    },
+    {
+      "src": "/downloads/(.*\\.apk)",
+      "headers": {
+        "Content-Type": "application/vnd.android.package-archive",
+        "Content-Disposition": "attachment; filename=\"vice-horizon-v1.0.0-release.apk\"",
+        "Cache-Control": "public, max-age=3600"
+      },
+      "dest": "/downloads/$1"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}

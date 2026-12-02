@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+		<meta name="theme-color" content="#090614" />
+		<meta name="description" content="VICE-HORIZON: OPEN WORLD — 60 FPS WebGL2 3D Neon-Sunset Coastal Metropolis Action & Driving Sandbox" />
+		<title>VICE-HORIZON: OPEN WORLD</title>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<!-- Global SVG Filter Definitions: Film Grain & Gooey Metaball Dock -->
+		<svg class="vh-svg-defs" aria-hidden="true" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;">
+			<defs>
+				<filter id="vh-film-grain">
+					<feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+					<feColorMatrix type="saturate" values="0" />
+				</filter>
+				<filter id="vh-gooey-dock">
+					<feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+					<feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+					<feComposite in="SourceGraphic" in2="goo" operator="atop" />
+				</filter>
+			</defs>
+		</svg>
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

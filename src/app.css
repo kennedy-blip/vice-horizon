@@ -1,0 +1,452 @@
+/* ==========================================================================
+   VICE-HORIZON: OPEN WORLD — Vice-Glass GTA HUD & 4 Visual Themes
+   ========================================================================== */
+
+:root {
+	--vh-bg: #090614;
+	--vh-glass: rgba(14, 10, 28, 0.62);
+	--vh-glass-strong: rgba(12, 8, 24, 0.82);
+	--vh-border: rgba(255, 255, 255, 0.16);
+	--vh-text: #f8fafc;
+	--vh-muted: #a5b4fc;
+	--vh-magenta: #ff2a85;
+	--vh-cyan: #00f0ff;
+	--vh-gold: #f59e0b;
+	--vh-green: #22c55e;
+	--vh-blue: #38bdf8;
+	--vh-danger: #ef4444;
+	--vh-blur: blur(20px) saturate(190%);
+	--vh-radius: 16px;
+	--vh-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+	--vh-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+/* Theme 2: Miami Daylight Frost */
+[data-theme='miami-day'] {
+	--vh-bg: #e0f2fe;
+	--vh-glass: rgba(248, 250, 252, 0.72);
+	--vh-glass-strong: rgba(241, 245, 249, 0.88);
+	--vh-border: rgba(15, 23, 42, 0.16);
+	--vh-text: #0f172a;
+	--vh-muted: #475569;
+	--vh-magenta: #e11d74;
+	--vh-cyan: #0284c7;
+	--vh-gold: #d97706;
+}
+
+/* Theme 3: Midnight Neon Drive (620nm OLED Darkroom) */
+[data-theme='midnight-oled'] {
+	--vh-bg: #040005;
+	--vh-glass: rgba(12, 0, 8, 0.78);
+	--vh-glass-strong: rgba(8, 0, 5, 0.92);
+	--vh-border: rgba(255, 56, 92, 0.28);
+	--vh-text: #ffe4e6;
+	--vh-muted: #fda4af;
+	--vh-magenta: #ff1e56;
+	--vh-cyan: #fb923c;
+	--vh-gold: #facc15;
+}
+
+/* Theme 4: Eco-Glass 60 FPS Mobile Performance Mode */
+[data-theme='eco-glass'] {
+	--vh-blur: none;
+	--vh-glass: rgba(12, 10, 24, 0.86);
+	--vh-glass-strong: rgba(10, 8, 20, 0.94);
+}
+
+* {
+	box-sizing: border-box;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	background: var(--vh-bg);
+	color: var(--vh-text);
+	font-family: var(--vh-font);
+}
+
+/* Subtle 3.5% SVG Film Grain Overlay */
+.vh-film-grain-overlay {
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 90;
+	opacity: 0.035;
+	filter: url(#vh-film-grain);
+}
+
+/* Frosted Vice-Glass Utility */
+.vh-glass {
+	background: var(--vh-glass);
+	backdrop-filter: var(--vh-blur);
+	-webkit-backdrop-filter: var(--vh-blur);
+	border: 1px solid var(--vh-border);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+	border-radius: var(--vh-radius);
+}
+
+.vh-glass-strong {
+	background: var(--vh-glass-strong);
+	backdrop-filter: var(--vh-blur);
+	-webkit-backdrop-filter: var(--vh-blur);
+	border: 1px solid var(--vh-border);
+	box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+	border-radius: var(--vh-radius);
+}
+
+/* App Shell */
+.vh-app-shell {
+	position: relative;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: radial-gradient(circle at 50% 20%, #1d0c35 0%, #090614 70%);
+}
+
+.vh-viewport-frame {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	transition: width 0.3s ease, height 0.3s ease, border-radius 0.3s ease;
+}
+
+.vh-viewport-frame.mobile-preview {
+	width: min(430px, 95vw);
+	height: min(860px, 94vh);
+	border-radius: 36px;
+	border: 4px solid rgba(255, 42, 133, 0.45);
+	box-shadow: 0 0 60px rgba(0, 240, 255, 0.25), 0 24px 80px rgba(0, 0, 0, 0.8);
+}
+
+/* Slim Top Control Bar */
+.vh-top-bar {
+	position: absolute;
+	top: 10px;
+	left: 12px;
+	right: 12px;
+	z-index: 40;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	pointer-events: none;
+}
+
+.vh-top-cluster {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+	pointer-events: auto;
+}
+
+.vh-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 11px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: var(--vh-text);
+	cursor: pointer;
+	transition: transform 0.14s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.vh-pill:hover {
+	transform: translateY(-1px);
+	border-color: var(--vh-cyan);
+}
+
+.vh-pill.active {
+	border-color: var(--vh-magenta);
+	box-shadow: 0 0 14px rgba(255, 42, 133, 0.35);
+}
+
+.vh-brand-badge {
+	background: linear-gradient(135deg, rgba(255, 42, 133, 0.3), rgba(0, 240, 255, 0.22));
+	border: 1px solid rgba(255, 42, 133, 0.55);
+	font-weight: 900;
+	letter-spacing: 0.08em;
+}
+
+/* GTA Top-Right HUD (Cash, Stars, Radio Pill) */
+.vh-gta-topright {
+	position: absolute;
+	top: 56px;
+	right: 14px;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 6px;
+	pointer-events: none;
+}
+
+.vh-cash-display {
+	font-family: var(--vh-mono);
+	font-size: 26px;
+	font-weight: 900;
+	color: #4ade80;
+	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 16px rgba(74, 222, 128, 0.35);
+	letter-spacing: -0.02em;
+}
+
+.vh-wanted-stars {
+	display: flex;
+	gap: 4px;
+	font-size: 22px;
+	filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.85));
+}
+
+.vh-star-active {
+	color: #facc15;
+	animation: vhStarPulse 0.6s infinite alternate;
+}
+
+.vh-star-inactive {
+	color: rgba(255, 255, 255, 0.22);
+}
+
+@keyframes vhStarPulse {
+	0% { color: #ef4444; transform: scale(1); }
+	100% { color: #38bdf8; transform: scale(1.16); }
+}
+
+.vh-radio-pill {
+	pointer-events: auto;
+	padding: 6px 12px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--vh-cyan);
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Bottom-Left Circular GPS Radar Minimap */
+.vh-radar-container {
+	position: absolute;
+	bottom: 72px;
+	left: 16px;
+	z-index: 30;
+	width: 158px;
+	height: 158px;
+	border-radius: 50%;
+	padding: 5px;
+	background: radial-gradient(circle, rgba(16, 12, 34, 0.88) 0%, rgba(8, 6, 18, 0.96) 100%);
+	border: 2px solid rgba(0, 240, 255, 0.55);
+	box-shadow: 0 0 28px rgba(0, 240, 255, 0.25), 0 10px 30px rgba(0, 0, 0, 0.7);
+	cursor: crosshair;
+}
+
+.vh-radar-canvas {
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	display: block;
+}
+
+.vh-radar-bars {
+	position: absolute;
+	bottom: -14px;
+	left: 10px;
+	right: 10px;
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 4px;
+}
+
+.vh-stat-bar {
+	height: 6px;
+	border-radius: 99px;
+	background: rgba(255, 255, 255, 0.16);
+	overflow: hidden;
+}
+
+.vh-stat-fill {
+	height: 100%;
+	transition: width 0.2s ease;
+}
+
+/* Bottom-Center Enter/Exit Vehicle Prompt */
+.vh-context-prompt {
+	position: absolute;
+	bottom: 84px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 35;
+	padding: 10px 20px;
+	border-radius: 999px;
+	font-size: 13px;
+	font-weight: 800;
+	letter-spacing: 0.03em;
+	color: #fff;
+	background: linear-gradient(135deg, rgba(255, 42, 133, 0.88), rgba(0, 200, 255, 0.82));
+	border: 1px solid rgba(255, 255, 255, 0.45);
+	box-shadow: 0 0 28px rgba(255, 42, 133, 0.55);
+	cursor: pointer;
+	white-space: nowrap;
+	animation: vhFloatPrompt 1.8s ease-in-out infinite;
+}
+
+@keyframes vhFloatPrompt {
+	0%, 100% { transform: translate(-50%, 0); }
+	50% { transform: translate(-50%, -4px); }
+}
+
+/* Bottom-Right Speedometer */
+.vh-speedo-hud {
+	position: absolute;
+	bottom: 74px;
+	right: 16px;
+	z-index: 30;
+	padding: 10px 16px;
+	min-width: 148px;
+	text-align: right;
+}
+
+.vh-speed-value {
+	font-family: var(--vh-mono);
+	font-size: 34px;
+	font-weight: 900;
+	line-height: 1;
+	color: var(--vh-cyan);
+	text-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+}
+
+.vh-speed-meta {
+	font-size: 11px;
+	font-weight: 700;
+	color: var(--vh-muted);
+	letter-spacing: 0.08em;
+}
+
+/* Non-Intrusive Bottom Module Dock */
+.vh-bottom-dock {
+	position: absolute;
+	bottom: 10px;
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 45;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px 10px;
+	border-radius: 999px;
+}
+
+.vh-dock-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 13px;
+	border-radius: 999px;
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--vh-text);
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.16s ease;
+}
+
+.vh-dock-btn:hover {
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.vh-dock-btn.active {
+	background: linear-gradient(135deg, rgba(255, 42, 133, 0.42), rgba(0, 240, 255, 0.28));
+	border-color: rgba(255, 42, 133, 0.7);
+	box-shadow: 0 0 16px rgba(255, 42, 133, 0.38);
+}
+
+/* Floating Drawer Overlay */
+.vh-floating-drawer {
+	position: absolute;
+	top: 62px;
+	right: 16px;
+	bottom: 72px;
+	width: min(360px, 92vw);
+	z-index: 50;
+	padding: 16px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.vh-btn {
+	padding: 9px 14px;
+	border-radius: 10px;
+	border: 1px solid var(--vh-border);
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--vh-text);
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.vh-btn:hover {
+	border-color: var(--vh-cyan);
+	background: rgba(0, 240, 255, 0.16);
+}
+
+.vh-btn-primary {
+	background: linear-gradient(135deg, var(--vh-magenta), #7c3aed);
+	border-color: rgba(255, 255, 255, 0.3);
+	color: #fff;
+}
+
+.vh-btn-primary:hover {
+	filter: brightness(1.12);
+}
+
+.vh-modal-backdrop {
+	position: absolute;
+	inset: 0;
+	z-index: 70;
+	background: rgba(5, 3, 12, 0.72);
+	backdrop-filter: blur(8px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+}
+
+.vh-modal-card {
+	width: min(560px, 95vw);
+	max-height: 88vh;
+	overflow-y: auto;
+	padding: 20px;
+}
+
+@media (max-width: 720px) {
+	.vh-radar-container {
+		width: 118px;
+		height: 118px;
+		bottom: 74px;
+		left: 10px;
+	}
+	.vh-cash-display {
+		font-size: 20px;
+	}
+	.vh-dock-btn span.vh-dock-label {
+		display: none;
+	}
+}

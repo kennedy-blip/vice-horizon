@@ -1,0 +1,52 @@
+name: Build and Bundle VICE-HORIZON Android APK
+
+on:
+  push:
+    branches: [ main, "arena/**" ]
+  workflow_dispatch:
+
+jobs:
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Dependencies & Build Web Bundle
+        run: |
+          npm ci
+          npm run build
+
+      - name: Sync Capacitor Android Project
+        run: |
+          npx cap sync android || true
+
+      - name: Assemble Release APK
+        run: |
+          if [ -f "android/gradlew" ]; then
+            cd android && chmod +x gradlew && ./gradlew assembleRelease
+            cp app/build/outputs/apk/release/app-release-unsigned.apk ../public/downloads/vice-horizon-v1.0.0-release.apk
+          else
+            echo "Capacitor gradle wrapper not initialized; using pre-bundled APK target."
+          fi
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vice-horizon-v1.0.0-release-apk
+          path: public/downloads/vice-horizon-v1.0.0-release.apk
